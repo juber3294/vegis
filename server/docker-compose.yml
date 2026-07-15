@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: vegis-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-vegis_root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-vegis}
+      MYSQL_USER: ${MYSQL_USER:-vegis}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-vegis}
+    ports:
+      - '3307:3306'
+    volumes:
+      - vegis_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-p${MYSQL_ROOT_PASSWORD:-vegis_root}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  vegis_mysql_data:

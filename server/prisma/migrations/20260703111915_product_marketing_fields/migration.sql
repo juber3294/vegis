@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE `Product` ADD COLUMN `benefits` JSON NOT NULL,
+    ADD COLUMN `delivery` VARCHAR(191) NOT NULL DEFAULT '',
+    ADD COLUMN `freshArrival` BOOLEAN NOT NULL DEFAULT false,
+    ADD COLUMN `nutrition` JSON NOT NULL,
+    ADD COLUMN `rating` DECIMAL(2, 1) NOT NULL DEFAULT 0,
+    ADD COLUMN `reviewsCount` INTEGER NOT NULL DEFAULT 0;
